@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Hearth Atlas — Interactive World Stove & Solid-Fuel Heating Counter</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="badge">
+        <span class="pulse-dot"></span>
+        <span>GLOBAL HEARTH ATLAS • LIVE TELEMETRY</span>
+      </div>
+      <h1 class="hero-title">World Wood-Burning Stove &amp; Hearth Counter</h1>
+      <p class="hero-subtitle">
+        Explore real-time regional estimates of residential wood-burning stoves, masonry heaters, and solid-fuel hearths across cities and rural villages worldwide. Click any marker on the map or select a settlement below.
+      </p>
+      <div class="global-metrics">
+        <div class="metric-card">
+          <span class="metric-label">Estimated Global Stove Homes</span>
+          <span class="metric-value" id="global-total">412,850,000</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Monitored Settlements</span>
+          <span class="metric-value" id="monitored-count">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Selected Region Share</span>
+          <span class="metric-value" id="selected-share">—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="map-section">
+      <div class="section-header">
+        <h2>Interactive World Map</h2>
+        <div class="legend">
+          <span class="legend-item"><i class="dot high"></i> High (&gt;40%)</span>
+          <span class="legend-item"><i class="dot med"></i> Moderate (15–40%)</span>
+          <span class="legend-item"><i class="dot low"></i> Low (&lt;15%)</span>
+        </div>
+      </div>
+      <div id="world-map"></div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="panel directory-panel">
+        <div class="controls">
+          <input type="text" id="search-input" placeholder="Search city, village, or country..." />
+          <div class="continent-filters" id="continent-filters">
+            <button class="filter-btn active" data-continent="All">All</button>
+            <button class="filter-btn" data-continent="Eurasia">Eurasia</button>
+            <button class="filter-btn" data-continent="North America">North America</button>
+            <button class="filter-btn" data-continent="South America">South America</button>
+            <button class="filter-btn" data-continent="Africa">Africa</button>
+            <button class="filter-btn" data-continent="Oceania">Oceania</button>
+          </div>
+        </div>
+        <div class="settlement-list" id="settlement-list"></div>
+      </div>
+
+      <div class="panel detail-panel" id="detail-panel">
+        <div class="detail-header">
+          <span class="detail-type" id="detail-type">SETTLEMENT PROFILE</span>
+          <h3 id="detail-name">Select a City or Village</h3>
+          <p id="detail-location">Click any pin on the map or list item to inspect stove heating data.</p>
+        </div>
+
+        <div class="detail-stats">
+          <div class="stat-box">
+            <span class="stat-title">Homes with Stoves</span>
+            <span class="stat-number" id="detail-stoves">—</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-title">Total Households</span>
+            <span class="stat-number" id="detail-total">—</span>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-labels">
+            <span>Stove Penetration Rate</span>
+            <span id="detail-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="detail-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="meta-row">
+            <span class="meta-key">Primary Stove &amp; Fuel Type:</span>
+            <span class="meta-val" id="detail-fuel">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Coordinates:</span>
+            <span class="meta-val" id="detail-coords">—</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Local Context:</span>
+            <p class="meta-note" id="detail-note">Choose a location to view heating infrastructure notes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Global Hearth Atlas • Open Residential Heating Telemetry Project • Strictly English Edition</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/settlements.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
